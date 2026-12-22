@@ -12,6 +12,7 @@ public class EnvimixForTmufConfig : Config
     public bool IncludeBayCar { get; set; } = true;
     public bool IncludeCoastCar { get; set; } = true;
     public bool IncludeStadiumCar { get; set; } = true;
+    public bool IncludeHighlandCar { get; set; }
     public bool GenerateDefaultCarVariant { get; set; }
     public ValidationMode ValidationMode { get; set; } = ValidationMode.Real;
 }

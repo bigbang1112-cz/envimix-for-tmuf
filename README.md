@@ -24,6 +24,7 @@ IncludeIslandCar: true
 IncludeBayCar: true
 IncludeCoastCar: true
 IncludeStadiumCar: true
+IncludeHighlandCar: false # Custom vehicle, has to be installed in the game
 GenerateDefaultCarVariant: false # If to also generate the environment's default car variant
 ```
 

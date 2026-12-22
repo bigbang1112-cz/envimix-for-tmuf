@@ -12,7 +12,7 @@ public class EnvimixForTmufTool : ITool, IHasOutput<IEnumerable<NodeFile<CGameCt
 {
     private readonly CGameCtnChallenge map;
 
-    private static readonly string[] cars = ["American", "SnowCar", "Rally", "SportCar", "BayCar", "CoastCar", "StadiumCar"];
+    private static readonly string[] cars = ["American", "SnowCar", "Rally", "SportCar", "BayCar", "CoastCar", "StadiumCar", "HighlandCar"];
 
     public EnvimixForTmufConfig Config { get; set; } = new();
 
@@ -32,7 +32,7 @@ public class EnvimixForTmufTool : ITool, IHasOutput<IEnumerable<NodeFile<CGameCt
         {
             Config.IncludeDesertCar, Config.IncludeSnowCar, Config.IncludeRallyCar,
             Config.IncludeIslandCar, Config.IncludeBayCar, Config.IncludeCoastCar,
-            Config.IncludeStadiumCar
+            Config.IncludeStadiumCar, Config.IncludeHighlandCar
         };
 
         var prevPlayerModel = map.PlayerModel;
