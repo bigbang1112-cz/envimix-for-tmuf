@@ -1,4 +1,4 @@
-﻿using GBX.NET.Engines.Game;
+using GBX.NET.Engines.Game;
 using GbxToolAPI;
 using System.Text;
 using TmEssentials;
@@ -12,7 +12,7 @@ public class EnvimixForTmufTool : ITool, IHasOutput<IEnumerable<NodeFile<CGameCt
 {
     private readonly CGameCtnChallenge map;
 
-    private static readonly string[] cars = ["American", "SnowCar", "Rally", "SportCar", "BayCar", "CoastCar", "StadiumCar"];
+    private static readonly string[] cars = ["American", "SnowCar", "Rally", "SportCar", "BayCar", "CoastCar", "StadiumCar", "HighlandCar"];
 
     public EnvimixForTmufConfig Config { get; set; } = new();
 
@@ -32,7 +32,7 @@ public class EnvimixForTmufTool : ITool, IHasOutput<IEnumerable<NodeFile<CGameCt
         {
             Config.IncludeDesertCar, Config.IncludeSnowCar, Config.IncludeRallyCar,
             Config.IncludeIslandCar, Config.IncludeBayCar, Config.IncludeCoastCar,
-            Config.IncludeStadiumCar
+            Config.IncludeStadiumCar, Config.IncludeHighlandCar
         };
 
         var prevPlayerModel = map.PlayerModel;
@@ -68,7 +68,7 @@ public class EnvimixForTmufTool : ITool, IHasOutput<IEnumerable<NodeFile<CGameCt
                 _ => car
             };
 
-            map.PlayerModel = (car, "Vehicles", "");
+            map.PlayerModel = new(car, "Vehicles", "");
             map.MapUid = $"{Convert.ToBase64String(Encoding.ASCII.GetBytes(Guid.NewGuid().ToString()))[..10]}{defaultMapUid.Substring(9, 10)}ENVIMIX";
             map.MapName = string.Format(Config.MapNameFormat, defaultMapName, modernCar);
 
@@ -77,28 +77,31 @@ public class EnvimixForTmufTool : ITool, IHasOutput<IEnumerable<NodeFile<CGameCt
                 case ValidationMode.None:
                     break;
                 case ValidationMode.Fake:
-                    map.TMObjective_AuthorTime = TimeInt32.MaxValue;
-                    map.TMObjective_GoldTime = TimeInt32.MaxValue;
-                    map.TMObjective_SilverTime = TimeInt32.MaxValue;
-                    map.TMObjective_BronzeTime = TimeInt32.MaxValue;
+                    map.AuthorTime = TimeInt32.MaxValue;
+                    map.GoldTime = TimeInt32.MaxValue;
+                    map.SilverTime = TimeInt32.MaxValue;
+                    map.BronzeTime = TimeInt32.MaxValue;
                     break;
                 case ValidationMode.Real:
-                    map.TMObjective_AuthorTime = new(-1);
-                    map.TMObjective_GoldTime = new(-1);
-                    map.TMObjective_SilverTime = new(-1);
-                    map.TMObjective_BronzeTime = new(-1);
+                    map.AuthorTime = new(-1);
+                    map.GoldTime = new(-1);
+                    map.SilverTime = new(-1);
+                    map.BronzeTime = new(-1);
                     break;
                 default:
                     throw new ArgumentOutOfRangeException();
             }
 
-            map.CrackPassword();
+            map.RemovePassword();
 
             var pureFileName = $"{TextFormatter.Deformat(map.MapName)}.Challenge.Gbx";
             var validFileName = string.Join("_", pureFileName.Split(Path.GetInvalidFileNameChars()));
 
             // Each map executes the save method
-            yield return new(map, $"Tracks/Envimix/{validFileName}", IsManiaPlanet: false);
+            yield return new(map, $"Tracks/Envimix/{validFileName}", IsManiaPlanet: false)
+            {
+                WriteSettings = new() { PackDescVersion = 2 }
+            };
         }
 
         // Return to previous to temporarily fix the mutability issue

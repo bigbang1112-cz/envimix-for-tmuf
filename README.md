@@ -16,7 +16,7 @@ Configuration can be managed on the website in the Config component or inside th
 You can now have multiple configs and change between them.
 
 ```yml
-MapNameFormat: '{0}.{1}' # {0} is original map name, {1} is the car's modern name
+MapNameFormat: '$<{0}$>.{1}' # {0} is original map name, {1} is the car's modern name
 IncludeDesertCar: true
 IncludeSnowCar: true
 IncludeRallyCar: true
@@ -24,6 +24,7 @@ IncludeIslandCar: true
 IncludeBayCar: true
 IncludeCoastCar: true
 IncludeStadiumCar: true
+IncludeHighlandCar: false # Custom vehicle, has to be installed in the game
 GenerateDefaultCarVariant: false # If to also generate the environment's default car variant
 ```
 
