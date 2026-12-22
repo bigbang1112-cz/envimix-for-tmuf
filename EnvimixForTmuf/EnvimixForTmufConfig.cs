@@ -4,7 +4,7 @@ namespace EnvimixForTmuf;
 
 public class EnvimixForTmufConfig : Config
 {
-    public string MapNameFormat { get; set; } = "{0}.{1}";
+    public string MapNameFormat { get; set; } = "$<{0}$>.{1}";
     public bool IncludeDesertCar { get; set; } = true;
     public bool IncludeSnowCar { get; set; } = true;
     public bool IncludeRallyCar { get; set; } = true;
